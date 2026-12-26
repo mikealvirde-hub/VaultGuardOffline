@@ -131,6 +131,12 @@ class MainActivity : ComponentActivity() {
         shizukuPermissionState.value = false
     }
 
+    private fun refreshShizukuState() {
+        val scanner = ShizukuScanner()
+        shizukuAliveState.value = scanner.isBinderAlive()
+        shizukuPermissionState.value = scanner.hasPermission()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -142,9 +148,7 @@ class MainActivity : ComponentActivity() {
             // Shizuku no instalado
         }
 
-        val scanner = ShizukuScanner()
-        shizukuAliveState.value = scanner.isBinderAlive()
-        shizukuPermissionState.value = scanner.hasPermission()
+        refreshShizukuState()
 
         // Registro dinámico para monitoreo inmediato de instalaciones mientras la app vive
         dynamicReceiver = PackageInstallReceiver()
@@ -175,6 +179,11 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshShizukuState()
     }
 
     override fun onDestroy() {
@@ -227,6 +236,12 @@ fun VaultGuardApp(
 
     var apkResult by remember { mutableStateOf<ApkAnalysisResult?>(null) }
     var isAnalyzingApk by remember { mutableStateOf(false) }
+
+    LaunchedEffect(shizukuGranted) {
+        if (shizukuGranted) {
+            useShizuku = true
+        }
+    }
 
     val notifPermLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
