@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Sombra 3D proyectada -->
+    <path
+        android:pathData="M54,24 L82,34 L82,56 C82,73 69,85 54,91 C39,85 26,73 26,56 L26,34 Z"
+        android:fillColor="#66000000" />
+
+    <!-- Bisel exterior metálico 3D -->
+    <path android:pathData="M54,19 L81,29 L81,53 C81,70 68.5,82.5 54,88 C39.5,82.5 27,70 27,53 L27,29 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="27"
+                android:startY="19"
+                android:endX="81"
+                android:endY="88"
+                android:startColor="#6EE7B7"
+                android:centerColor="#10B981"
+                android:endColor="#064E3B" />
+        </aapt:attr>
+    </path>
+
+    <!-- Cara interna oscura con volumen -->
+    <path android:pathData="M54,23.5 L77,32 L77,53 C77,67.5 66,78.5 54,83.5 C42,78.5 31,67.5 31,53 L31,32 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="31"
+                android:startY="23.5"
+                android:endX="77"
+                android:endY="83.5"
+                android:startColor="#1E293B"
+                android:centerColor="#0F172A"
+                android:endColor="#020617" />
+        </aapt:attr>
+    </path>
+
+    <!-- Reflejo especular 3D mitad izquierda -->
+    <path android:pathData="M54,23.5 L54,83.5 C42,78.5 31,67.5 31,53 L31,32 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="31"
+                android:startY="24"
+                android:endX="54"
+                android:endY="75"
+                android:startColor="#33FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </aapt:attr>
+    </path>
+
+    <!-- Arco superior del candado 3D -->
+    <path
+        android:pathData="M45,51 L45,44 C45,39 49,35.5 54,35.5 C59,35.5 63,39 63,44 L63,51"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#A7F3D0"
+        android:fillColor="#00000000" />
+
+    <!-- Cuerpo del candado metálico 3D -->
+    <path android:pathData="M42,50 L66,50 C68,50 69.5,51.5 69.5,53.5 L69.5,66.5 C69.5,68.5 68,70 66,70 L42,70 C40,70 38.5,68.5 38.5,66.5 L38.5,53.5 C38.5,51.5 40,50 42,50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="38.5"
+                android:startY="50"
+                android:endX="69.5"
+                android:endY="70"
+                android:startColor="#34D399"
+                android:centerColor="#059669"
+                android:endColor="#065F46" />
+        </aapt:attr>
+    </path>
+
+    <!-- Núcleo cerradura brillante -->
+    <path
+        android:pathData="M54,56.5 A2.8,2.8 0 1,1 53.99,56.5 Z"
+        android:fillColor="#05080F" />
+    <path
+        android:pathData="M52.7,59 L55.3,59 L55.9,65 L52.1,65 Z"
+        android:fillColor="#05080F" />
+
+    <!-- Brillo superior tipo cristal -->
+    <path
+        android:pathData="M42,51.5 L66,51.5 L66,53.2 L42,53.2 Z"
+        android:fillColor="#55FFFFFF" />
+</vector>
