@@ -1,0 +1,73 @@
+name: Build VaultGuard Offline APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK (API 35)
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar plataformas y Build Tools 35
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Organizar estructura Android desde archivos planos
+        run: |
+          mkdir -p app/src/main/java/com/vaultguard/offline
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/assets
+
+          cp app_build.gradle.kts app/build.gradle.kts
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp strings.xml app/src/main/res/values/strings.xml
+          cp themes.xml app/src/main/res/values/themes.xml
+          cp ic_launcher_bg.xml app/src/main/res/drawable/ic_launcher_bg.xml
+          cp ic_launcher_fg.xml app/src/main/res/drawable/ic_launcher_fg.xml
+          cp ic_launcher_3d.xml app/src/main/res/drawable/ic_launcher_3d.xml
+          cp ioc_database.json app/src/main/assets/ioc_database.json
+
+          cp Models.kt app/src/main/java/com/vaultguard/offline/
+          cp VaultStorage.kt app/src/main/java/com/vaultguard/offline/
+          cp PermissionAuditor.kt app/src/main/java/com/vaultguard/offline/
+          cp SystemIntegrityAuditor.kt app/src/main/java/com/vaultguard/offline/
+          cp IocMatcher.kt app/src/main/java/com/vaultguard/offline/
+          cp ShizukuScanner.kt app/src/main/java/com/vaultguard/offline/
+          cp ApkAnalyzer.kt app/src/main/java/com/vaultguard/offline/
+          cp FinancialShield.kt app/src/main/java/com/vaultguard/offline/
+          cp BunkerManager.kt app/src/main/java/com/vaultguard/offline/
+          cp PackageInstallReceiver.kt app/src/main/java/com/vaultguard/offline/
+          cp MainActivity.kt app/src/main/java/com/vaultguard/offline/
+
+          echo "Estructura lista:"
+          find app -type f | sort
+
+      - name: Configurar Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Compilar APK Debug
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Subir APK compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaultGuard-Offline-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
